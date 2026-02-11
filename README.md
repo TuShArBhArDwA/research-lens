@@ -4,7 +4,7 @@ Research Lens is an AI-powered internal research tool designed to analyze earnin
 
 ![Demo Visualization](https://via.placeholder.com/800x450.png?text=Research+Lens+Demo+Placeholder)
 
-## 🚀 Features
+## Features
 
 - **Document Ingestion**: Supports `.txt`, `.pdf`, and `.docx` file uploads.
 - **AI Analysis**: Uses Google Gemini 2.0 Flash for low-latency, high-accuracy extraction.
@@ -15,7 +15,7 @@ Research Lens is an AI-powered internal research tool designed to analyze earnin
   - **Growth Initiatives**: Identification of new strategic priorities.
   - **Supporting Quotes**: Direct citations from the document to verify AI claims.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Frontend**: Next.js 14 (App Router), React, Vanilla CSS (Glassmorphism design).
 - **Backend API**: Next.js API Routes (Serverless).
@@ -23,7 +23,7 @@ Research Lens is an AI-powered internal research tool designed to analyze earnin
 - **File Parsing**: `pdf-parse` (PDF), `jszip` (DOCX), raw text processing.
 - **Deployment**: Optimized for Vercel/Netlify.
 
-## 📦 Installation & Setup
+## Installation & Setup
 
 1. **Clone the repository**:
    ```bash
@@ -49,7 +49,7 @@ Research Lens is an AI-powered internal research tool designed to analyze earnin
    ```
    Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## 🚀 Deployment Guide (Vercel)
+## Deployment Guide (Vercel)
 
 This project is optimized for deployment on Vercel.
 
@@ -61,7 +61,7 @@ This project is optimized for deployment on Vercel.
    - Value: `your_actual_api_key`
 6. Click **Deploy**.
 
-## ⚠️ Known Limitations
+## Known Limitations
 
 - **File Size (Vercel)**: The Vercel Free Tier has a **4.5MB payload limit** for serverless function requests. If you deploy this to Vercel, uploading files larger than ~4.5MB will fail with a `413 Payload Too Large` error.
   - **Workaround**: For larger files (up to 20MB), please run the application locally (`npm run dev`) or deploy to a platform with higher limits (e.g., Render, Railway, or a custom VPS).
@@ -69,14 +69,14 @@ This project is optimized for deployment on Vercel.
   - **Rate Limits**: You may encounter `429 Too Many Requests` errors if you analyze multiple large documents in rapid succession. The app handles this by suggesting a retry time.
 
 
-## 🧠 Design Decisions & Judgment Calls
+## Design Decisions & Judgment Calls
 
 - **Management Tone Assessment**: The AI is prompted to cite specific reasoning and direct quotes to support its sentiment classification, reducing subjectivity.
 - **Handling Vague Guidance**: If specific numbers aren't mentioned, the system returns "Not mentioned in document" rather than hallucinating estimates.
 - **Hallucination Prevention**: The system instructions explicitly forbid inferring information not present in the text and require direct quotes for verification.
 - **Missing Sections**: The UI gracefully handles missing data fields (e.g., if no specific CapEx guidance is given) by omitting those cards or labeling them clearly.
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 ├── src/
@@ -89,11 +89,3 @@ This project is optimized for deployment on Vercel.
 ├── next.config.mjs               # Next.js configuration
 └── package.json                  # Dependencies
 ```
-
-## 📝 Assignment Requirements Checklist
-
-- [x] **Document Upload**: Supports drag-and-drop for PDF, DOCX, TXT.
-- [x] **Research Tool**: Implements "Earnings Call / Management Commentary Summary" (Option B).
-- [x] **Structured Output**: Delivers sentiment, positives/concerns, guidance, and growth initiatives.
-- [x] **Usability**: Clean, modern UI with clear feedback states and error handling.
-- [x] **Deployment Ready**: Standard Next.js setup ready for Vercel with env variable configuration.
